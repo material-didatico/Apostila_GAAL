@@ -50,11 +50,11 @@
     \item Todas as respostas devem ser devidamente justificadas!
     \item Não pule passagens, escreva ao menos uma, e use a notação matemática correta!
     \item O resultado final correto não significa nada se o procedimento estiver errado!
+    \item Apenas os métodos apresentados em aula são considerados válidos para as justificativas!
 \end{enumerate}
 }
 
 \newcommand{\nameLine}{Nome \hrulefill}
-\newcommand{\nota}{Nota:}
 
 \newcommand{\makeHeader}[3]{%
 \stepcounter{TestNumber}
@@ -81,13 +81,12 @@
   \vspace{\baselineskip}%
   \noindent%
   \stepcounter{ExerciseNumber}%
-  \null\hspace{-5mm}\makebox[5mm][r]{\textbf{{\theExerciseNumber}}} \makebox[9mm][r]{{\small [{#1}]}}
+  \textbf{\theExerciseNumber}~{\small [{#1}]}
 }
 
 \newcommand{\exerciseItem}[1]{\par%
   \stepcounter{ExerciseItemNumber}%
-  \makebox[5mm][r]{\textbf{{\alph{ExerciseItemNumber}}} \makebox[5mm][r]{{\small [{#1}]}}}%
-  \hspace{1mm}
+  ~\textbf{\alph{ExerciseItemNumber}}~\hspace{1.4em}\makebox[1.4em][r]{{\small [{#1}]}}
 }
 
 \abovedisplayskip=-50pt

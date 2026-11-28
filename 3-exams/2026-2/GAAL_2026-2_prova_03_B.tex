@@ -21,19 +21,78 @@ Determine a posição relativa das retas.
 \]
 
 \begin{answer}
-  Os vetores diretores $(1, 1, -1)$ e $(2, 1, 0)$ não são proporcionais.
+  O vetor diretor da reta $r$ é \(\vec{v} = \vetortri{1}{1}{-1}\)
 
-  Para verificar se há interseção:
+  O vetor diretor da reta $s$ é \(\vec{w} = \vetortri{2}{1}{0}\)
+
+  Os vetores diretores não são proporcionais, então as retas são concorrentes ou reversas
+
+  Para verificar se há interseção, resolvemos o sistema
+  \[
+    \vetortri{1}{0}{2} + t\vetortri{1}{1}{-1} =
+    \lambda\vetortri{2}{1}{0} + \vetortri{0}{1}{1}
+  \]
+  abrindo as componentes
   \begin{align*}
     1+t & =2\lambda  \\
     t   & =1+\lambda \\
     2-t & =1
   \end{align*}
-  A última equação dá $t=1$ e a segunda dá $\lambda=0$.
+  Da última equação temos
+  \(
+    t = 1
+  \)
 
-  A primeira exigiria $2=0$, impossível.
+  Da segunda temos
+  \(
+    \lambda
+    = t - 1
+    = 0
+  \)
 
-  Portanto, as retas são reversas.
+  Substituindo na primeira
+  \begin{align*}
+    1+t & = 2\lambda \\
+    2   & = 0
+  \end{align*}
+  Como o sistema é impossível, as retas são reversas
+
+  \clearpage
+  \textbf{Verificação alternativa}
+
+  Podemos verificar se os vetores
+  \[
+    \vec{v} = \vetortri{1}{1}{-1}
+    \qquad
+    \vec{w} = \vetortri{2}{1}{0}
+    \qquad\text{e}\qquad
+    \vec{u}
+    = \vetortri{1}{0}{2} - \vetortri{0}{1}{1}
+    = \vetortri{1}{-1}{1}
+  \]
+  são coplanares
+  \begin{align*}
+    d
+    & = \begin{vmatrix}
+      1 & 1 & -1 \\
+      2 & 1 & 0 \\
+      1 & -1 & 1
+    \end{vmatrix}
+    \\
+    & = 2(-1)^{2+1} \begin{vmatrix}
+        1 & -1 \\
+        -1 & 1
+      \end{vmatrix}
+    + 1 (-1)^{2+2} \begin{vmatrix}
+        1 & -1 \\
+        1 & 1
+      \end{vmatrix}
+    + 0
+    \\
+    & = -2(1-1) +(1+1) \\
+    & = 2
+  \end{align*}
+  Como $d=2\neq 0$ os vetores não são coplanares e as retas são reversas
 \end{answer}
 
 % 02
@@ -46,17 +105,82 @@ Determine a posição relativa das retas
 \]
 
 \begin{answer}
-  Os vetores diretores $(1,-1,2)$ e $(1,1,0)$ não são proporcionais. Igualando as coordenadas:
+  O vetor diretor da reta $r$ é \(\vec{v} = \vetortri{1}{-1}{2}\)
+
+  O vetor diretor da reta $s$ é \(\vec{w} = \vetortri{1}{1}{0}\)
+
+  Os vetores diretores não são proporcionais, então as retas são concorrentes ou reversas
+
+  Para verificar se há interseção, resolvemos o sistema
+  \[
+    \vetortri{0}{1}{1} + t      \vetortri{1}{-1}{2} =
+    \vetortri{2}{0}{0} + \lambda\vetortri{1}{1}{0}
+  \]
+  abrindo as componentes
   \begin{align*}
-    t    & =2+\lambda \\
-    1-t  & =\lambda   \\
-    1+2t & =0
+    t      & = 2 + \lambda \\
+    1 -  t & = \lambda   \\
+    1 + 2t & = 0
   \end{align*}
-  A última dá $t=-1/2$ e a segunda dá $\lambda=3/2$
+  Da última equação temos
+  \(
+    t = -\frac{1}{2}
+  \)
 
-  A primeira exigiria $-1/2=7/2$, impossível
+  Da segunda temos
+  \(
+    \lambda
+    = 1 - t
+    = 1 - \left(-\frac{1}{2}\right)
+    = 1 + \frac{1}{2}
+    = \frac{3}{2}
+  \)
 
-  As retas são reversas
+  Substituindo na primeira
+  \begin{align*}
+    t      & = 2 + \lambda \\
+    -\frac{1}{2} & = 2 + \frac{3}{2} \\
+    -\frac{1}{2} & = \frac{7}{2} \\
+     1 & = 7
+  \end{align*}
+  Como o sistema é impossível, as retas são reversas
+
+  \bigskip
+  \textbf{Verificação alternativa}
+
+  Podemos verificar se os vetores
+  \[
+    \vec{v} = \vetortri{1}{-1}{2}
+    \qquad
+    \vec{w} = \vetortri{1}{1}{0}
+    \qquad\text{e}\qquad
+    \vec{u}
+    = \vetortri{0}{1}{1} - \vetortri{2}{0}{0}
+    = \vetortri{-2}{1}{1}
+  \]
+  são coplanares
+  \begin{align*}
+    d
+    & = \begin{vmatrix}
+      1 & -1 & 2 \\
+      1 & 1 & 0 \\
+      -2 & 1 & 1
+    \end{vmatrix}
+    \\
+    & = 1(-1)^{2+1} \begin{vmatrix}
+        -1 & 2 \\
+         1 & 1
+      \end{vmatrix}
+    + 1 (-1)^{2+2} \begin{vmatrix}
+         1 & 2 \\
+        -2 & 1
+      \end{vmatrix}
+    + 0
+    \\
+    & = -(-1-2) +(1+4) \\
+    & = 3+5 = 8
+  \end{align*}
+  Como $d=8\neq 0$ os vetores não são coplanares e as retas são reversas
 \end{answer}
 
 % 03
@@ -65,28 +189,74 @@ Determine a posição relativa das retas
 Determine o ângulo entre os vetores $\vec{v}=(1,0,1)$ e $\vec{w}=(0,1,1)$
 
 \begin{answer}
+  Ângulo entre os vetores
   \[
-    \vec{v}\cdot\vec{w}=1
-    \qquad
-    \norm{\vec{v}}=\norm{\vec{w}}=\sqrt{2}
+    \cos\theta = \frac{\vec{v}\cdot\vec{w}}{\norm{\vec{v}}\,\norm{\vec{w}}}
   \]
-  Logo $\cos\theta=1/2$ e $\theta=60^\circ$
+  \[
+    \vec{v}\cdot\vec{w}
+    = \vetortri{1}{0}{1} \cdot \vetortri{0}{1}{1}
+    = 1 \times 0 + 0 \times 1 + 1 \times 1
+    = 1
+  \]
+  Normas
+  \[
+    \norm{\vec{v}}
+    = \norm{\vetortri{1}{0}{1}}
+    = \sqrt{1^2 + 0^2 + 1^2}
+    = \sqrt{2}
+  \]
+  \[
+    \norm{\vec{w}}
+    = \norm{\vetortri{0}{1}{1}}
+    = \sqrt{0^2 + 1^2 + 1^2}
+    = \sqrt{2}
+  \]
+  Portando
+  \[
+     \cos\theta
+     = \frac{\vec{v}\cdot\vec{w}}{\norm{\vec{v}}\,\norm{\vec{w}}}
+     = \frac{1}{\sqrt{2}\sqrt{2}}
+     = \frac{1}{2}
+  \]
+  O ângulo entre os vetores é \(\theta = \frac{\pi}{3}\)
+
+
 \end{answer}
 
 % 04
 %------------------------------------------------------------------------------%
 \exercise{20\%}
 Verifique se $\vec{w}=(2, 5, 3)$
-é combinação linear de $\vec{v}_1 = (1, 1, 0)$ e $\vec{v}_2=(0,1,1)$
+é combinação linear de $\vec{v}_1 = (1, 1, 0)$ e $\vec{v}_2 = (0, 1, 1)$
 
 \begin{answer}
-  Procuramos $a$, $b$ tais que
+  $\vec{w}=(2, 5, 3)$ será combinação linear de
+  $\vec{v}_1 = (1, 1, 0)$ e
+  $\vec{v}_2 = (0, 1, 1)$
+  se existirem $a$ e $b$ tais que
   \[
-    a(1,1,0)+b(0,1,1)=(2,5,3)
+    a \vetortri{1}{1}{0} +
+    b \vetortri{0}{1}{1} =
+    \vetortri{2}{5}{3}
   \]
-  Comparando coordenadas, $a=2$, $a+b=5$ e $b=3$, compatíveis.
-
-  Portanto,
+  Precisamos resolver o sistema
+  \begin{align*}
+    a     & = 2 \\
+    a + b & = 5 \\
+    b     & = 3
+  \end{align*}
+  A primeira e terceira equações determinam
+  \[
+    a = 2
+    \qquad\qquad
+    b = 3
+  \]
+  Substituindo na segunda
+  \[
+    a + b = 2 + 3 = 5
+  \]
+  Portanto, o sistema possui solução e
   \[
     \vec{w} = 2\vec{v}_1 + 3\vec{v}_2
   \]
@@ -101,22 +271,65 @@ $\vec{v}_1 = (1, 0)$ e
 $\vec{v}_2 = (1, 1)$
 
 \begin{answer}
+  Primeiro vetor ortogonal
   \[
-    \vec{u}_1 = (1, 0)
-    \qquad
-    \vec{e}_1 = (1, 0)
+    \vec{u}_1 = \vec{v}_1 = \vetor{1}{0}
   \]
-  Em seguida,
-  \begin{align*}
-    \vec{u}_2 & =\vec{v}_2-\frac{\vec{v}_2\cdot\vec{u}_1}{\norm{\vec{u}_1}^{2}}\vec{u}_1 \\
-              & =(1, 1) - (1, 0)                                                         \\
-              & =(0, 1)
-  \end{align*}
-  Como $\norm{\vec{u}_2} = 1$, temos $\vec{e}_2 = (0, 1)$
-
-  A base ortonormal é
+  Primeiro vetor ortonormal
   \[
-    \{(1, 0), (0, 1)\}
+    \norm{\vec{u}_1}
+    = \sqrt{1^2 + 0^2}
+    = 1
+  \]
+  \[
+    \vec{e}_1
+    = \frac{\vec{u}_1}{\norm{\vec{u}_1}}
+    = \vetor{1}{0}
+  \]
+
+  Segundo vetor ortogonal
+  \[
+    \vec{u}_2
+    = \vec{v}_2 - \projuv{v_2}{u_1}
+    = \vec{v}_2 - \frac{\vec{v}_2\cdot\vec{u}_1}{\vec{u}_1\cdot\vec{u}_1} \vec{u}_1
+  \]
+  \[
+    \vec{v}_2\cdot\vec{u}_1
+    = \vetor{1}{1} \cdot \vetor{1}{0}
+    = 1\times 1 + 1 \times 0
+    = 1
+  \]
+  \[
+    \vec{u}_1\cdot\vec{u}_1
+    = \norm{\vec{u}_1}^2
+    = 1
+  \]
+  \[
+    \vec{u}_2
+    = \vetor{1}{1} - \vetortri{1}{0}
+    = \Vetor{1 - 1}{1}
+    = \Vetor{0}{1}
+  \]
+  Segundo vetor ortonormal
+  \[
+    \norm{\vec{u}_2}
+    = \norm{\vetor{1}{0}}
+    = \sqrt{1^2 + 0^2}
+    = 1
+  \]
+  \[
+    \vec{e}_2
+    = \frac{\vec{u}_2}{\norm{\vec{u}_2}}
+    = \vetor{1}{0}
+  \]
+  Base ortonormal
+  \[
+    B
+    = \{ \vec{e}_1, \vec{e}_2 \}
+    = \left\{
+      \vetor{1}{0},\;
+      \vetor{0}{1}
+    \right\}
   \]
 \end{answer}
 

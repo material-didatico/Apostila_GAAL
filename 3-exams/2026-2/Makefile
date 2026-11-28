@@ -13,11 +13,18 @@ LATEX := >/dev/null 2>&1 latexmk -pdf -silent
 
 PRINT_LOG = texlogfilter --filename $(@:.pdf=.log)
 
-# ASY_DONE := ./asy/_all_done
-MAKE = make --no-print-directory -C 
+ASY_DONE := ./asy/_all_done
 
-DEPENDENCIES := $(EXT_FILES) 
-# $(wildcard ./figs/*) $(ASY_DONE)
+DEPENDENCIES := $(EXT_FILES) $(wildcard ./figs/*) $(ASY_DONE)
+
+ASY_EXISTS := $(wildcard asy/)
+
+ifeq ($(ASY_EXISTS),)
+  # Actions if the subdirectory does NOT exist
+	MAKE_ASY := true
+else
+	MAKE_ASY := make --no-print-directory -C 
+endif
 
 #------------------------------------------------------------------------------#
 
@@ -27,15 +34,15 @@ all: $(PDF_FILES)
 	@ echo Compiling $@
 	@ $(LATEX) || $(PRINT_LOG)
 
-# $(ASY_DONE):
-# 	@ $(MAKE) asy
+$(ASY_DONE):
+	@ $(MAKE_ASY) asy
 
 #------------------------------------------------------------------------------#
 
 .PHONY: clean
 clean:
 	@ echo Cleaning $(notdir $(CURDIR))
-	# @ $(MAKE) asy clean
+	@ $(MAKE_ASY) asy clean
 	@ rm -f *~ .*~ *.bak                                    \
           *.aux *.bbl *.blg *.lof *.log *.lot *.out *.toc \
           *.bcf *.run.xml *.snm *.nav *.vrb .*.sw?        \
@@ -45,7 +52,7 @@ clean:
 .PHONY: distclean
 distclean: clean
 	@ echo Distcleaning $(notdir $(CURDIR))
-	# @ $(MAKE) asy distclean
+	@ $(MAKE_ASY) asy distclean
 	@ rm -f *.pdf
 
 #------------------------------------------------------------------------------#
