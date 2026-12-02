@@ -1,6 +1,7 @@
 //-----------------------------------------------------------------------------
 
 import "../../0-common/asy/utils.ah" as utils;
+import "conicas.ah" as conicas;
 
 size(0, 70mm);
 
@@ -17,20 +18,15 @@ pen p_dot   = pens[0] + 5pt;
 //-----------------------------------------------------------------------------
 
 real p = 1;
+pair c = (0, 0);
 
-pair f(real t) 
-{ 
-  return ( t^2 / (4*p), t ); 
-}
+pair AA = conicas.eval_parabola_h(-4, p, c, 0);
+pair BB = conicas.eval_parabola_h(-2, p, c, 0);
+pair CC = conicas.eval_parabola_h( 0, p, c, 0);
+pair DD = conicas.eval_parabola_h( 2, p, c, 0);
+pair EE = conicas.eval_parabola_h( 4, p, c, 0);
 
-
-pair AA = f(-4);
-pair BB = f(-2);
-pair CC = f( 0);
-pair DD = f( 2);
-pair EE = f( 4);
-
-draw( graph(f, xmin, xmax), p_curve );
+conicas.draw_parabola_h( xmin, xmax, p, c, 0, p_curve );
 
 dot(AA, p_dot);
 dot(BB, p_dot);

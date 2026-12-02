@@ -1,6 +1,7 @@
 //-----------------------------------------------------------------------------
 
 import "../../0-common/asy/utils.ah" as utils;
+import "conicas.ah" as conicas;
 
 size(0, 70mm);
 
@@ -24,7 +25,7 @@ pair QQ = CC - (a, 0);
 pair RR = CC + (0, b);
 pair SS = CC - (0, b);
 
-draw( shift(CC) * scale(a, b) * unitcircle, p_curve );
+conicas.draw_ellipse( a, b, CC, 0, p_curve );
 
 dot( CC, p_dot );
 dot( PP, p_dot );

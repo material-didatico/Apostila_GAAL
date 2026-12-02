@@ -1,0 +1,125 @@
+//-----------------------------------------------------------------------------
+// vim: set ft=asy :
+
+import graph;
+
+
+//-----------------------------------------------------------------------------
+// Ellipses
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+void draw_ellipse(
+    real a,
+    real b,
+    pair c = (0, 0),
+    real t = 0,
+    pen  _pen = currentpen
+  )
+{
+  draw( rotate(t) * shift(c) * scale(a, b) * unitcircle, _pen );
+}
+
+
+//-----------------------------------------------------------------------------
+// Parabolas
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+pair eval_parabola_v(
+    real x,
+    real p,
+    pair c = (0, 0),
+    real t = 0
+  )
+{
+  pair f(real x){ return ( x, x^2 / (4*p) ); }
+
+  return rotate(t) * shift(c) * f(x);
+}
+
+//-----------------------------------------------------------------------------
+pair eval_parabola_h(
+    real y,
+    real p,
+    pair c = (0, 0),
+    real t = 0
+  )
+{
+  pair f(real y){ return ( y^2 / (4*p), y ); }
+
+  return rotate(t) * shift(c) * f(y);
+}
+
+//-----------------------------------------------------------------------------
+void draw_parabola_v(
+    real xmin,
+    real xmax,
+    real p,
+    pair c = (0, 0),
+    real t = 0,
+    pen  _pen = currentpen
+  )
+{
+  pair f(real x){ return ( x, x^2 / (4*p) ); }
+
+  draw( rotate(t) * shift(c) * graph(f, xmin, xmax), _pen );
+}
+
+//-----------------------------------------------------------------------------
+void draw_parabola_h(
+    real ymin,
+    real ymax,
+    real p,
+    pair c = (0, 0),
+    real t = 0,
+    pen  _pen = currentpen
+  )
+{
+  pair f(real y){ return ( y^2 / (4*p), y ); }
+
+  draw( rotate(t) * shift(c) * graph(f, ymin, ymax), _pen );
+}
+
+
+//-----------------------------------------------------------------------------
+// Hyperbolas
+//-----------------------------------------------------------------------------
+
+//-----------------------------------------------------------------------------
+void draw_hyperbola_v(
+    real xmin,
+    real xmax,
+    real a,
+    real b,
+    pair c = (0, 0),
+    real t = 0,
+    pen  _pen = currentpen
+  )
+{
+  pair h_dir(real u) { return ( b*sinh(u),  a*cosh(u) ); }
+  pair h_esq(real u) { return ( b*sinh(u), -a*cosh(u) ); }
+  
+  draw( rotate(t) * shift(c) * graph( h_dir, xmin, xmax), _pen );
+  draw( rotate(t) * shift(c) * graph( h_esq, xmin, xmax), _pen );
+}
+
+//-----------------------------------------------------------------------------
+void draw_hyperbola_h(
+    real xmin,
+    real xmax,
+    real a,
+    real b,
+    pair c = (0, 0),
+    real t = 0,
+    pen  _pen = currentpen
+  )
+{
+  pair h_dir(real u) { return ( a*cosh(u), b*sinh(u) ); }
+  pair h_esq(real u) { return (-a*cosh(u), b*sinh(u) ); }
+  
+  draw( rotate(t) * shift(c) * graph( h_dir, xmin, xmax), _pen );
+  draw( rotate(t) * shift(c) * graph( h_esq, xmin, xmax), _pen );
+}
+
+//-----------------------------------------------------------------------------

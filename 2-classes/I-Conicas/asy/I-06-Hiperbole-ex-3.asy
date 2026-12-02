@@ -1,6 +1,7 @@
 //-----------------------------------------------------------------------------
 
 import "../../0-common/asy/utils.ah" as utils;
+import "conicas.ah" as conicas;
 
 size(0, 70mm);
 
@@ -18,19 +19,14 @@ pen p_dot   = pens[0] + 5pt;
 
 real a = 4; 
 real b = 3; 
+pair c = (1, -2); 
 
-pair C = (1, -2);
-
-pair h_dir(real t) { return ( a*cosh(t), b*sinh(t) ); }
-pair h_esq(real t) { return (-a*cosh(t), b*sinh(t) ); }
-
-draw( shift(C) * graph( h_dir, -4, 4), p_curve );
-draw( shift(C) * graph( h_esq, -4, 4), p_curve );
+conicas.draw_hyperbola_h( -4, 4, a, b, c, 0, p_curve );
 
 //-----------------------------------------------------------------------------
 
-pair A = C + ( -a, 0 );
-pair B = C + (  a, 0 );
+pair A = c + ( -a, 0 );
+pair B = c + (  a, 0 );
 
 dot(A, p_dot);
 dot(B, p_dot);
