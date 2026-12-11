@@ -90,51 +90,64 @@ da interseção
   \pi_2\colon x + y - 2z = 0
 \]
 
-
-
-
 \begin{answer}
   Os vetores normais
-  \[
+  \(
     \vec{n}_1=(2,-1,1)
-    \qquad
+  \) e
+  \(
     \vec{n}_2=(1,1,-2)
-  \]
+  \)
   não são proporcionais,
-  portanto, os planos são secantes ou concorrentes
+  portanto, os planos são secantes ou concorrentes, isto é,
+  os planos se intersectam em uma reta
 
-  Os planos se intersectam em uma reta
+  \bigskip
 
   A reta satisfaz a equação dos dois planos
   \begin{align*}
-     x + y + z & = 3 \\
-    2x - y + z & = 1
+    2x - y + z & = 3 \\
+    x + y - 2z & = 0
   \end{align*}
   Temos uma variável livre então fazemos $z=t\in \R$
   \begin{align*}
-     x + y & = 3 - t\\
-    2x - y & = 1 - t
+    2x - y & = 3 - t\\
+    x + y  & = 2t
   \end{align*}
   Somando as equações
   \begin{align*}
-    3x & = 4 - 2t                     \\
-     x & = \frac{4}{3} - \frac{2}{3}t
+    3x & = 3 - t + 2t      \\
+    3x & = 3 + t           \\
+    x  & = 1 + \frac{t}{3}
   \end{align*}
   Então
-  \begin{align*}
-    y  & =\frac{5}{3}-\frac{1}{3}t
-  \end{align*}
+  \[
+    y
+    = 2t - x
+    = 2t - \left(1 + \frac{t}{3}\right)
+    = 2t - 1 - \frac{t}{3}
+    = -1 +\frac{6-1}{3}t
+    = -1 + \frac{5}{3}t
+  \]
   A reta comum aos planos é
   \[
+    \begin{cases}
+      x =  1 + \dfrac{1}{3}t \\
+      y = -1 + \dfrac{5}{3}t \\
+      z =      t
+    \end{cases}
+  \]
+  Vetorialmente temos
+  \[
     \vetortri{x}{y}{z}
-    = \Vetortri{\frac{4}{3}}{\frac{5}{3}}{0}
-    + t \Vetortri{-\frac{2}{3}}{-\frac{1}{3}}{1}
+    =   \vetortri{1}{-1}{0}
+    + t \vetortri{\sfrac{1}{3}}{\sfrac{5}{3}}{1}
   \]
   Essa equação pode ser simplificada em
   \[
     \vetortri{x}{y}{z}
-    = \Vetortri{\frac{4}{3}}{\frac{5}{3}}{0}
-    + \tau \Vetortri{2}{1}{-3}
+    = \vetortri{1}{-1}{0}
+    + \tau \vetortri{1}{5}{3}
   \]
 
   \clearpage
@@ -142,12 +155,12 @@ da interseção
 
   Vetor normal ao plano $\pi_1$: \quad
   \(
-    \vec{n}_1 = \vetortri{1}{1}{1}
+    \vec{n}_1 = \vetortri{2}{-1}{1}
   \)
 
   Vetor normal ao plano $\pi_2$: \quad
   \(
-    \vec{n}_2 = \vetortri{2}{-1}{1}
+    \vec{n}_2 = \vetortri{1}{1}{-2}
   \)
 
   Vetor diretor da reta
@@ -156,399 +169,276 @@ da interseção
     & = \vec{n}_1 \times \vec{n}_2
     = \begin{vmatrix}
       \vec{i} & \vec{j} & \vec{k} \\
-      1       & 1       & 1       \\
-      2       & -1      & 1
+      2       & -1      & 1       \\
+      1       & 1       & -2
     \end{vmatrix}
     \\
     & = (-1)^{1+1} \vec{i} \begin{vmatrix}
-       1  & 1 \\
-       -1 & 1
+       -1 & 1 \\
+        1 & -2
     \end{vmatrix}
     + (-1)^{1+2} \vec{j} \begin{vmatrix}
-      1 & 1 \\
-      2 & 1
+      2 & 1 \\
+      1 & -2
     \end{vmatrix}
     + (-1)^{1+3} \vec{k} \begin{vmatrix}
-      1 & 1  \\
-      2 & -1
+      2 & -1  \\
+      1 & 1
     \end{vmatrix}
     \\
-    & = \vec{i} (1\times 1 - 1(-1))
-      - \vec{j} (1\times 1 - 2\times 2)
-      + \vec{k} (1(-1) - 1\times 2)
+    & = \vec{i} (-1(-2) - 1\times 1)
+      - \vec{j} ( 2(-2)     - 1\times 1)
+      + \vec{k} ( 2\times 1 - (-1)\times 1)
     \\
-    & = 2\vec{i} + \vec{j} + -3\vec{k}
-    = \vetortri{2}{1}{-3}
+    & = \vec{i} + 5\vec{j} + 3\vec{k}
+    = \vetortri{1}{5}{3}
   \end{align*}
   Para determinar um ponto na reta escolhemos $z=0$
   \begin{align*}
-    x + y + z & = 3     \\
-    x + y     & = 3     \\
-    y         & = 3 - x
+    2x - y + z & = 3      \\
+    2x - y     & = 3      \\
+    y          & = 2x - 3
   \end{align*}
   \vspace{-2\baselineskip}
   \begin{align*}
-    2x - y + z     & = 1 \\
-    2x - (3-x) + 0 & = 1 \\
-    3x - 3         & = 1 \\
-    3x             & = 3 \\
-    x              & = 1
+    x + y - 2z & = 0           \\
+    x + (2x-3) & = 0           \\
+    3x         & = 3           \\
+    x          & = 1
   \end{align*}
   Portanto
   \(
-    y = 3 - x = 3 - 1 = 2
+    y
+    = 2x - 3
+    = 2 - 3
+    = -1
   \)
 
-  O ponto comum é
+  Um ponto comum é
   \(
     P = \vetortri{1}{2}{0}
   \)
 
   Equação paramétrica da reta
-  \[
+  \(
     \vec{r} = P + t\vec{v}
-    \qquad\qquad
+  \)
+  \[
     \vetortri{x}{y}{z} = \vetortri{1}{2}{0} + t \vetortri{2}{1}{-3}
-  \]
-
-
-
-
-
-  Os vetores normais dos planos são
-
-
-  Como os vetores normais não são proporcionais, os planos são secantes
-  e sua interseção é uma reta
-
-  Um vetor diretor da reta é dado pelo produto vetorial dos vetores normais
-
-  \begin{align*}
-    \vec{d}
-    & = \vec{n}_1\times\vec{n}_2
-    \\
-    & = \begin{vmatrix}
-          \vec{i} & \vec{j} & \vec{k} \\
-          2       & -1      & 1       \\
-          1       & 1       & -2
-        \end{vmatrix}
-    \\
-    & = \vec{i}(2-1)
-      -\vec{j}(-4-1)
-      +\vec{k}(2+1)
-    \\
-    & = (1,5,3)
-  \end{align*}
-
-  Para encontrar um ponto da reta, fazemos $z=0$
-
-  \begin{align*}
-    2x-y&=3
-    \\
-    x+y&=0
-  \end{align*}
-
-  Somando as equações
-
-  \begin{align*}
-    3x&=3
-    \\
-    x&=1
-    \\
-    y&=-1
-  \end{align*}
-
-  Portanto, o ponto $P=(1,-1,0)$ pertence à reta de interseção
-
-  Uma equação paramétrica da reta é
-
-  \[
-    (x,y,z)=(1,-1,0)+t(1,5,3)
-  \]
-
-  Ou, equivalentemente,
-
-  \[
-    \begin{cases}
-      x=1+t\\
-      y=-1+5t\\
-      z=3t
-    \end{cases}
-    \qquad t\in\mathbb{R}
   \]
 \end{answer}
 
-%% 03
-%%------------------------------------------------------------------------------%
-%\exercise{20\%}
-%Determine o ângulo entre os vetores
-%\[
-%  \vec{v}=(1,2,-2)
-%  \qquad
-%  \vec{w}=(2,-1,1)
-%\]
-%
-%\begin{answer}
-%  Calculamos inicialmente o produto escalar
-%
-%  \begin{align*}
-%    \vec{v}\cdot\vec{w}
-%    & = 1\cdot 2+2\cdot(-1)+(-2)\cdot 1
-%    \\
-%    & = 2-2-2
-%    \\
-%    & = -2
-%  \end{align*}
-%
-%  As normas dos vetores são
-%
-%  \begin{align*}
-%    \norm{\vec{v}}
-%    & = \sqrt{1^2+2^2+(-2)^2}
-%    \\
-%    & = \sqrt{1+4+4}
-%    \\
-%    & = 3
-%  \end{align*}
-%
-%  \begin{align*}
-%    \norm{\vec{w}}
-%    & = \sqrt{2^2+(-1)^2+1^2}
-%    \\
-%    & = \sqrt{4+1+1}
-%    \\
-%    & = \sqrt{6}
-%  \end{align*}
-%
-%  Pela definição de produto escalar
-%
-%  \begin{align*}
-%    \cos(\theta)
-%    & = \frac{\vec{v}\cdot\vec{w}}
-%             {\norm{\vec{v}}\norm{\vec{w}}}
-%    \\
-%    & = \frac{-2}{3\sqrt{6}}
-%  \end{align*}
-%
-%  Portanto
-%
-%  \[
-%    \theta=\arccos\left(-\frac{2}{3\sqrt{6}}\right)
-%  \]
-%
-%  \[
-%    {\color{gray}
-%      \theta\approx\ang{105.79}
-%    }
-%  \]
-%\end{answer}
-
-% 04
+% 03
 %------------------------------------------------------------------------------%
 \exercise{25\%}
 Verifique se os vetores
 \[
-  \vec{v}_1=(1,2,0)
+  \vec{v}_1 = (1, 2, 0)
   \qquad
-  \vec{v}_2=(0,1,1)
+  \vec{v}_2 = (0, 1, 1)
   \qquad
-  \vec{w}=(1,4,2)
+  \vec{v}_3 = (1, 4, 2)
 \]
-são linearmente independentes
-
-Caso sejam linearmente dependentes, determine uma relação de dependência
+são linearmente independentes,
+caso sejam, linearmente dependentes, determine uma relação de dependência
 linear entre eles
 
 \begin{answer}
-  Procuramos escalares $a$ e $b$ tais que
-
+  Queremos saber se existem escalares $a$, $b$ e $c$ não nulos, tais que
   \[
-    a\vec{v}_1+b\vec{v}_2=\vec{w}
+    a\vec{v}_1 + b\vec{v}_2 + c\vec{v}_3 = \vec{0}
+  \]
+  \[
+    a \vetortri{1}{2}{0} +
+    b \vetortri{0}{1}{1} +
+    c \vetortri{1}{4}{2} =
+    \vetortri{a+c}{2a+b+4c}{b+2c} =
+    \vetortri{0}{0}{0}
+  \]
+  Queremos saber se o sistema homogêneo possui soluções não triviais
+  \begin{align*}
+     a +      c & = 0 \\
+    2a + b + 4c & = 0 \\
+         b + 2c & = 0
+  \end{align*}
+  Da primeira equação
+  \[
+    a = -c
+  \]
+  da terceira
+  \[
+    b = -2c
+  \]
+  substituindo na segunda
+  \begin{align*}
+    2a + b + 4c        & = 0 \\
+    2(-c) + (-2c) + 4c & = 0 \\
+    0c                 & = 0
+  \end{align*}
+  ou seja, $c$ é livre e podemos escolher $c=1$, obtendo $a=-1$ e $b=-2$
+
+  Os vetores são linearmente dependentes e estão relacionados por
+  \[
+    -\vec{v}_1 -2\vec{v}_2 + \vec{v}_3 = \vec{0}
+  \]
+  ou
+  \[
+    \vec{v}_3 = \vec{v}_1 + 2\vec{v}_2
   \]
 
-  Substituindo os vetores
-
-  \[
-    a(1,2,0)+b(0,1,1)=(1,4,2)
-  \]
-
-  Comparando as coordenadas, obtemos o sistema
-
-  \[
-    \begin{cases}
-      a=1\\
-      2a+b=4\\
-      b=2
-    \end{cases}
-  \]
-
-  A solução é $a=1$ e $b=2$
-
-  Portanto
-
-  \[
-    \vec{w}=\vec{v}_1+2\vec{v}_2
-  \]
-
-  Assim, os três vetores são linearmente dependentes
-
-  Uma relação de dependência linear é
-
-  \[
-    \vec{v}_1+2\vec{v}_2-\vec{w}=\vec{0}
-  \]
-
-  Além disso, os vetores $\vec{v}_1$ e $\vec{v}_2$ são
-  linearmente independentes, pois
-
-  \[
-    a\vec{v}_1+b\vec{v}_2=\vec{0}
-  \]
-
-  implica
-
-  \[
-    \begin{cases}
-      a=0\\
-      2a+b=0\\
-      b=0
-    \end{cases}
-  \]
-
-  Logo, $a=b=0$
 \end{answer}
 
-% 05
+% 04
 %------------------------------------------------------------------------------%
 \exercise{20\%}
 Obtenha, pelo processo de Gram--Schmidt, uma base ortonormal que gere
 o mesmo espaço que os vetores
 \[
-  \vec{v}_1=(1,1,0)
+  \vec{v}_1 = (1, 1, 0)
   \qquad
-  \vec{v}_2=(1,0,1)
+  \vec{v}_2 = (1, 0, 1)
   \qquad
-  \vec{v}_3=(0,1,1)
+  \vec{v}_3 = (0, 1, 1)
 \]
 
 \begin{answer}
-  Aplicamos o processo de Gram--Schmidt
-
-  **Primeiro vetor**
-
-  \begin{align*}
+  Primeiro vetor ortogonal
+  \[
     \vec{u}_1
-    & = \vec{v}_1
-    \\
-    & = (1,1,0)
-  \end{align*}
-
-  Sua norma é
-
-  \begin{align*}
+    = \vec{v}_1
+    = \vetortri{1}{1}{0}
+  \]
+  \[
     \norm{\vec{u}_1}
-    & = \sqrt{1^2+1^2}
-    \\
-    & = \sqrt{2}
-  \end{align*}
-
-  Portanto
-
+    = \sqrt{1^2+1^2+0^2}
+    = \sqrt{2}
+  \]
+  Primerio vetor ortonomrmal
   \[
     \vec{e}_1
     = \frac{\vec{u}_1}{\norm{\vec{u}_1}}
-    = \frac{1}{\sqrt{2}}(1,1,0)
+    = \frac{1}{\sqrt{2}} \vetortri{1}{1}{0}
   \]
 
-  **Segundo vetor**
-
+  Segundo vetor ortogonal
+  \[
+    \vec{v}_2\cdot\vec{u}_1
+    = 1\times 1 + 0\times 1 + 1 \times 0
+    = 1
+  \]
+  \[
+    \vec{v}_1\cdot\vec{u}_1
+    = 1\times 1 + 1\times 1 + 0 \times 0
+    = 2
+  \]
   \begin{align*}
     \vec{u}_2
     & = \vec{v}_2
       -\frac{\vec{v}_2\cdot\vec{u}_1}
-             {\norm{\vec{u}_1}^2}\vec{u}_1
+             {\vec{u}_1\cdot \vec{u}_1}\vec{u}_1
     \\
-    & = (1,0,1)
-      -\frac{1}{2}(1,1,0)
-    \\
-    & = \left(\frac{1}{2},-\frac{1}{2},1\right)
+    & = \vetortri{1}{0}{1}
+      -\frac{1}{2}\vetortri{1}{1}{0}
+    = \Vetortri{\frac{1}{2}}{-\frac{1}{2}}{1}
   \end{align*}
-
-  Sua norma é
-
-  \begin{align*}
+  \[
     \norm{\vec{u}_2}
-    & = \sqrt{\frac{1}{4}+\frac{1}{4}+1}
-    \\
-    & = \sqrt{\frac{3}{2}}
-    \\
-    & = \frac{\sqrt{6}}{2}
-  \end{align*}
+    = \sqrt{\frac{1}{4}+\frac{1}{4}+1}
+    = \sqrt{\frac{3}{2}}
+    = \frac{\sqrt{6}}{2}
+  \]
 
-  Assim
-
-  \begin{align*}
+  Segundo vetor ortonormal
+  \[
     \vec{e}_2
-    & = \frac{\vec{u}_2}{\norm{\vec{u}_2}}
-    \\
-    & = \frac{2}{\sqrt{6}}
-      \left(\frac{1}{2},-\frac{1}{2},1\right)
-    \\
-    & = \frac{1}{\sqrt{6}}(1,-1,2)
-  \end{align*}
+    = \frac{\vec{u}_2}{\norm{\vec{u}_2}}
+    = \frac{2}{\sqrt{6}} \Vetortri{\frac{1}{2}}{-\frac{1}{2}}{1}
+    = \frac{1}{\sqrt{6}} \vetortri{1}{-1}{2}
+  \]
 
-  **Terceiro vetor**
-
+  Terceiro vetor ortogonal
+  \[
+    \vec{v}_3\cdot\vec{u}_1
+    = 0 \times 1 + 1 \times 1 + 1 \times 0
+    = 1
+  \]
+  \[
+    \vec{v}_3\cdot\vec{u}_2
+    = 0 \frac{1}{2} + 1 \left(-\frac{1}{2}\right) + 1 \times 1
+    = \frac{1}{2}
+  \]
+  \[
+    \vec{u}_2\cdot\vec{u}_2
+    = \left(\frac{1}{2}\right)^2 + \left(-\frac{1}{2}\right)^2 + 1^2
+    = \frac{1}{4} + \frac{1}{4} + \frac{4}{4}
+    = \frac{6}{4}
+    = \frac{3}{2}
+  \]
   \begin{align*}
     \vec{u}_3
     & = \vec{v}_3
       -\frac{\vec{v}_3\cdot\vec{u}_1}
-             {\norm{\vec{u}_1}^2}\vec{u}_1
+            {\vec{u}_1\cdot\vec{u}_1}\vec{u}_1
       -\frac{\vec{v}_3\cdot\vec{u}_2}
-             {\norm{\vec{u}_2}^2}\vec{u}_2
+            {\vec{u}_2\cdot\vec{u}_2}\vec{u}_2
     \\
-    & = (0,1,1)
-      -\frac{1}{2}(1,1,0)
-      -\frac{1}{3}
-       \left(\frac{1}{2},-\frac{1}{2},1\right)
+    & = \vetortri{0}{1}{1}
+      -\frac{1}{2}\vetortri{1}{1}{0}
+      -\frac{\sfrac{1}{2}}{\sfrac{3}{2}}
+      \Vetortri{\frac{1}{2}}{-\frac{1}{2}}{1}
+    = \Vetortri{0}{1}{1}
+      + \Vetortri{-\frac{1}{2}}{-\frac{1}{2}}{0}
+      - \frac{1}{3} \Vetortri{\frac{1}{2}}{-\frac{1}{2}}{1}
     \\
-    & = \left(-\frac{2}{3},\frac{2}{3},\frac{2}{3}\right)
+    & = \Vetortri{
+      - \frac{1}{2} - \frac{1}{6}
+    }{
+      1 - \frac{1}{2} + \frac{1}{6}
+    }{
+      1 - \frac{1}{3}
+    }
+    = \Vetortri{
+      -\frac{4}{6}
+    }{
+      \frac{4}{6}
+    }{
+      \frac{2}{3}
+    }
+    = \Vetortri{
+      -\frac{2}{3}
+    }{
+      \frac{2}{3}
+    }{
+      \frac{2}{3}
+    }
   \end{align*}
 
-  Sua norma é
-
-  \begin{align*}
+  Terceiro vetor ortonormal
+  \[
     \norm{\vec{u}_3}
-    & = \sqrt{
+    = \sqrt{
         \frac{4}{9}+\frac{4}{9}+\frac{4}{9}
       }
-    \\
-    & = \sqrt{\frac{4}{3}}
-    \\
-    & = \frac{2}{\sqrt{3}}
-  \end{align*}
-
-  Portanto
-
-  \begin{align*}
-    \vec{e}_3
-    & = \frac{\vec{u}_3}{\norm{\vec{u}_3}}
-    \\
-    & = \frac{\sqrt{3}}{2}
-      \left(-\frac{2}{3},\frac{2}{3},\frac{2}{3}\right)
-    \\
-    & = \frac{1}{\sqrt{3}}(-1,1,1)
-  \end{align*}
-
-  A base ortonormal procurada é
-
+    = \sqrt{\frac{4}{3}}
+    = \frac{2}{\sqrt{3}}
+  \]
   \[
+    \vec{e}_3
+    = \frac{\vec{u}_3}{\norm{\vec{u}_3}}
+    = \frac{\sqrt{3}}{2}
+      \Vetortri{-\frac{2}{3}}{\frac{2}{3}}{\frac{2}{3}}
+    = \frac{1}{\sqrt{3}}\vetortri{-1}{1}{1}
+  \]
+
+  Base ortonormal
+  \[
+    \mathcal{B} =
     \left\{
-      \frac{1}{\sqrt{2}}(1,1,0)
-      \qquad
-      \frac{1}{\sqrt{6}}(1,-1,2)
-      \qquad
-      \frac{1}{\sqrt{3}}(-1,1,1)
+      \frac{1}{\sqrt{2}} \vetortri{1}{1}{0},
+      \quad
+      \frac{1}{\sqrt{6}} \vetortri{1}{-1}{2},
+      \quad
+      \frac{1}{\sqrt{3}} \vetortri{-1}{1}{1}
     \right\}
   \]
 \end{answer}
