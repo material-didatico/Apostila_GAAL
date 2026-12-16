@@ -1,0 +1,365 @@
+%------------------------------------------------------------------------------%
+\documentclass[a4paper,12pt,fleqn]{article}
+
+\usepackage{gaal}
+
+\ShowAnswers
+
+%------------------------------------------------------------------------------%
+\begin{document}
+
+\makeHeader{GAAL}{Exame Especial -- B}{2026-2}
+
+% 01
+%------------------------------------------------------------------------------%
+\exercise{30}
+Determine um vetor normal ao plano que contém os pontos
+\[
+  A = (1, 2, -1)
+  \qquad
+  B = (3, 1, 2)
+  \qquad
+  C = (0, 4, 1)
+\]
+e obtenha uma equação cartesiana desse plano
+\bigskip
+
+\begin{answer}
+  Inicialmente, determinamos dois vetores contidos no plano
+  \[
+    \overrightarrow{AB}
+    = B - A
+    = (3, 1, 2) - (1, 2, -1)
+    = (2, -1, 3)
+  \]
+  \[
+    \overrightarrow{AC}
+    = C - A
+    = (0, 4, 1) - (1, 2, -1)
+    = (-1, 2, 2)
+  \]
+
+  Vetor normal ao plano
+  \begin{align*}
+    \vec{n}
+    & = \overrightarrow{AB}\times\overrightarrow{AC} \\
+    & = \begin{vmatrix}
+        \vec{i} & \vec{j} & \vec{k} \\
+        2       & -1      & 3       \\
+        -1      & 2       & 2
+      \end{vmatrix}
+    \\
+    & = \begin{bmatrix}
+      -1\cdot 2-3\cdot 2     \\
+      3\cdot(-1)-2\cdot 2    \\
+      2\cdot 2-(-1)\cdot(-1)
+    \end{bmatrix}
+    \\
+    & = \begin{bmatrix}
+      -8 \\
+      -7 \\
+      3
+    \end{bmatrix}
+  \end{align*}
+
+  Equação do plano que passa por $A$ e possui vetor normal $\vec{n}$
+  \begin{align*}
+    -8(x-1)-7(y-2)+3(z+1) & =0 \\
+    -8x+8-7y+14+3z+3      & =0 \\
+    -8x-7y+3z+25          & =0
+  \end{align*}
+\end{answer}
+
+% 02
+%------------------------------------------------------------------------------%
+\exercise{30}
+Determine a posição relativa entre as retas
+\[
+  r\colon
+  \begin{cases}
+  x=1+2t\\
+  y=2-t\\
+  z=-1+3t
+  \end{cases}
+  \quad t\in\mathbb{R}
+  \qquad
+  \qquad
+  s\colon
+  \begin{cases}
+  x=3+\lambda\\
+  y=1+2\lambda\\
+  z=2-\lambda
+  \end{cases}
+  \quad \lambda\in\mathbb{R}
+\]
+
+\begin{answer}
+  Vetores diretores das retas
+  \[
+    \vec{v}_r = (2, -1, 3)
+  \]
+  \[
+    \vec{v}_s = (1, 2, -1)
+  \]
+
+  Como os vetores não são paralelos, isto é, não existe \(a\in \R\) tal que
+  \[
+    \vec{v}_r = a \vec{v}_s
+  \]
+  as retas não são paralelas
+
+  Falta verificar se são concorrentes (possuem um ponto em comum) ou se são reversas (não possuem ponto em comum)
+  \begin{align*}
+     1 + 2t & = 3 +  \lambda \\
+     2 -  t & = 1 + 2\lambda \\
+    -1 + 3t & = 2 -  \lambda
+  \end{align*}
+  Da primeira equação
+  \begin{align*}
+     1 + 2t & = 3 +  \lambda \\
+    \lambda & = 2t - 2
+  \end{align*}
+
+  Substituindo na segunda equação
+  \begin{align*}
+    2 -  t & = 1 + 2\lambda \\
+    2-t    & = 1 + 2(2t-2)  \\
+    2-t    & = 4t - 3       \\
+    5      & = 5t           \\
+    t      & = 1
+  \end{align*}
+  Consequentemente
+  \[
+    \lambda
+    = 2t - 2
+    = 2(1)-2
+    = 0
+  \]
+  Terceira equação
+  \[
+    -1 + 3t
+    = -1 + 3 \times 1
+    = 2
+  \]
+  \[
+    2 - \lambda
+    = 2 + 0
+    = 2
+  \]
+  As três equações são satisfeitas, portanto,
+  existe um ponto em comum e as retas são concorrentes
+\end{answer}
+
+% 03
+%------------------------------------------------------------------------------%
+\exercise{40}
+Determine as matrizes $P$ (ortogonal) e $D$ (diagonal) que diagonalizam
+\(
+  M = \begin{pmatrix}
+    4 & 0 & 0 \\
+    0 & 3 & 1 \\
+    0 & 1 & 3
+  \end{pmatrix}
+\)
+
+\begin{answer}
+  \textbf{Autovalores de $M$}
+
+  Polinômio característico
+  \begin{align*}
+    p(\lambda)
+    & = \det(B-\lambda I) \\
+    & = (-1)^{1+1}(4-\lambda)
+        \begin{vmatrix}
+          3-\lambda & 1         \\
+          1         & 3-\lambda
+        \end{vmatrix}\\
+    & = (4-\lambda) \left[(3-\lambda)^2-1\right] \\
+    & = (4-\lambda)(9-6\lambda +\lambda^2 - 1) \\
+    & = (4-\lambda)(\lambda^2 - 6\lambda + 8)
+  \end{align*}
+  Temos \(\lambda=4\) ou \(\lambda^2 - 6\lambda + 8=0\)
+  \[
+    \Delta
+    = b^2 - 4ac
+    = (-6)^2 - 4 \times 1 \times 8
+    = 36 - 32
+    = 4
+  \]
+  \[
+    \sqrt{\Delta} = \sqrt{4} = 2
+  \]
+  \[
+    \lambda
+    = \frac{-b - \sqrt{\Delta}}{2a}
+    = \frac{6+2}{2}
+    = 4
+  \]
+  \[
+    \lambda
+    = \frac{-b - \sqrt{\Delta}}{2a}
+    = \frac{6-2}{2}
+    = 2
+  \]
+  O autovalor $4$ possui multiplicidade algébrica dois, isto é,
+  ele aparece duas vezes como solução da equação característica
+  \[
+    \lambda_1 = 2 \qquad
+    \lambda_2 = 4 \qquad
+    \lambda_3 = 4
+  \]
+
+  \textbf{Determine os autovetores e autoespaços}
+\begin{multicols}{2}
+\textbf{Autoespaço associado à $\lambda_1=2$}
+  \begin{align*}
+    (B-2I)\vec{v} & = \vec{0} \\
+    \begin{pmatrix}
+      2 & 0 & 0 \\
+      0 & 1 & 1 \\
+      0 & 1 & 1
+    \end{pmatrix}
+    \vetortri{x}{y}{z} & = \vetortri{0}{0}{0}
+  \end{align*}
+  O sistema é
+  \begin{align*}
+    2x  & = 0 \\
+    y+z & = 0
+  \end{align*}
+  com solução
+  \(
+    x=0
+  \) e
+  \(
+    z=-y
+  \)
+
+  tomando $y=1$ temos o autovetor
+  \[
+    \vec{v}_1 = \vetortri{0}{1}{-1}
+  \]
+  e o autoespaço
+  \[
+    E(2) = \ger \left\{ \vetortri{0}{1}{-1} \right\}
+  \]
+
+\bigskip
+\textbf{Autoespaço associado à $\lambda_2=\lambda_3=4$}
+  \begin{align*}
+    (B-4I)\vec{v} & = \vec{0} \\
+    \begin{pmatrix}
+      0 & 0  & 0  \\
+      0 & -1 & 1  \\
+      0 & 1  & -1
+    \end{pmatrix}
+    \vetortri{x}{y}{z} & = \vetortri{0}{0}{0}
+  \end{align*}
+  O valor de $x$ é livre e temos
+  \(
+    -y + z = 0
+  \) que corresponde a
+  \(
+    z = y
+  \).
+  A solução do sistema é
+  \[
+    \vetortri{x}{y}{z}
+    = x \vetortri{1}{0}{0}
+    + y \vetortri{0}{1}{1}
+  \]
+  Os dois autovetores são
+  \[
+    \vec{v}_2 = \vetortri{1}{0}{0} \qquad
+    \vec{v}_3 = \vetortri{0}{1}{1}
+  \]
+  O autoespaço é
+  \[
+    E(4) = \ger \left\{ \vetortri{1}{0}{0}, \vetortri{0}{1}{1} \right\}
+  \]
+\end{multicols}
+
+  \textbf{Diagonalização ortogonal}
+
+  A matriz $B$ é simétrica, portanto poder ser diagonalizada ortogonalmente
+
+  Precisamos ortononalizar e normalizar os autovetores de $B$
+
+  Autovetores de autovalores diferentes são ortogonais.
+  Basta ortogonalizar os autovetores associados à $\lambda_2=\lambda_3=4$
+  \[
+    \vec{v}_2 \cdot \vec{v}_3
+    = \vetortri{1}{0}{0} \cdot \vetortri{0}{1}{1}
+    = 1 \times 0 + 0 \times 1 + 0 \times 1
+    = 0
+  \]
+  os vetores já são ortogonais
+
+  Normas
+  \begin{align*}
+    \norm{\vec{v}_1}
+    & = \norm{\vetortri{0}{1}{-1}}
+    = \sqrt{0^2 + 1^2 + (-1)^2}
+    = \sqrt{2}
+    \\[5mm]
+    \norm{\vec{v}_2}
+    & = \norm{\vetortri{1}{0}{0}}
+    = \sqrt{1^2 + 0^2 + 0^2}
+    = 1
+    \\[5mm]
+    \norm{\vec{v}_3}
+    & = \norm{\vetortri{0}{1}{1}}
+    = \sqrt{1^2 + 1^2 + 0^2}
+    = \sqrt{2}
+  \end{align*}
+
+  Autovetores normalizados
+  \begin{align*}
+    \vec{u}_1
+    & = \frac{\vec{v}_1}{\norm{\vec{v}_1}}
+    = \frac{1}{\sqrt{2}} \vetortri{0}{1}{-1}
+    = \Vetortri{0}{\sfrac{1}{\sqrt{2}}}{\sfrac{-1}{\sqrt{2}}}
+    \\[5mm]
+    \vec{u}_2
+    & = \frac{\vec{v}_2}{\norm{\vec{v}_2}}
+    = \frac{1}{1} \vetortri{1}{0}{0}
+    = \vetortri{1}{0}{0}
+    \\[5mm]
+    \vec{u}_3
+    & = \frac{\vec{v}_3}{\norm{\vec{v}_3}}
+    = \frac{1}{\sqrt{2}} \vetortri{0}{1}{1}
+    = \Vetortri{0}{\sfrac{1}{\sqrt{2}}}{\sfrac{1}{\sqrt{2}}}
+  \end{align*}
+
+  Matriz ortogonal
+  \[
+    P
+    = \begin{bmatrix}
+      \vec{u}_1 & \vec{u}_2 & \vec{u}_3
+    \end{bmatrix}
+    = \begin{bmatrix}
+      0                    & 1 & 0                   \\[3mm]
+      \dfrac{1}{\sqrt{2}}  & 0 & \dfrac{1}{\sqrt{2}} \\[3mm]
+      \dfrac{-1}{\sqrt{2}} & 0 & \dfrac{1}{\sqrt{2}}
+    \end{bmatrix}
+    = \frac{1}{\sqrt{2}} \begin{bmatrix}[c]
+      0  & \sqrt{2} & 0 \\
+      1  & 0        & 1 \\
+      -1 & 0        & 1
+    \end{bmatrix}
+  \]
+  Matriz diagonal
+  \[
+    D
+    = \diag( \lambda_1, \lambda_2, \lambda_3 )
+    = \begin{bmatrix}
+      2 & 0 & 0 \\
+      0 & 4 & 0 \\
+      0 & 0 & 4
+    \end{bmatrix}
+  \]
+\end{answer}
+
+%------------------------------------------------------------------------------%
+\end{document}
+%------------------------------------------------------------------------------%
+
